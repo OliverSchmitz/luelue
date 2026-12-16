@@ -50,9 +50,10 @@ jobs:
                   python
                 init-shell: >-
                   bash
+                  powershell
 
             - name: Build
-              shell: bash -el {0}
+              shell: micromamba-shell {0}
               run: |
                   cd ${{ runner.temp }}
                   rattler-build build --recipe ${{ github.workspace }}/hpx/recipe.yaml
