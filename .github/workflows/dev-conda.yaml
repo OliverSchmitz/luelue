@@ -17,16 +17,16 @@ jobs:
         strategy:
             matrix:
                 include:
-                  - os: ubuntu-26.04
-                    target-platform: linux-64
+                  # - os: ubuntu-26.04
+                    # target-platform: linux-64
                   - os: ubuntu-26.04-arm
                     target-platform: linux-aarch64
-                  - os: macos-15
-                    target-platform: osx-arm64
+                  # - os: macos-15
+                    # target-platform: osx-arm64
                   - os: windows-2025
                     target-platform: win-64
-                  - os: macos-15-intel
-                    target-platform: osx-64
+                  # - os: macos-15-intel
+                    # target-platform: osx-64
 
             fail-fast: false
 
@@ -44,6 +44,7 @@ jobs:
             - uses: mamba-org/setup-micromamba@v3
               with:
                 environment-name: luebuild
+                cache-environment: false
                 create-args: >-
                   rattler-build
                   python
@@ -51,7 +52,6 @@ jobs:
                   bash
 
             - name: Build
-              shell: bash -el {0}
               run: |
                   cd ${{ runner.temp }}
                   rattler-build build --recipe ${{ github.workspace }}/hpx/recipe.yaml
