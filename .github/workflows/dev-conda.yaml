@@ -52,18 +52,13 @@ jobs:
                   bash
                   powershell
 
-            - name: Obtain pinning
-              shell: bash -el {0}
-              run: |
-                  cd ${{ runner.temp }}
-                  python -c 'import urllib.request;urllib.request.urlretrieve("https://raw.githubusercontent.com/conda-forge/conda-forge-pinning-feedstock/refs/heads/main/recipe/conda_build_config.yaml", "conda_build_environment.yaml")'
-                  cp conda_build_environment.yaml ${{ github.workspace }}/hpx/
-
             - name: Build
               if: runner.os != 'Windows'
               shell: bash -el {0}
               run: |
                   cd ${{ runner.temp }}
+                  python -c 'import urllib.request;urllib.request.urlretrieve("https://raw.githubusercontent.com/conda-forge/conda-forge-pinning-feedstock/refs/heads/main/recipe/conda_build_config.yaml", "conda_build_environment.yaml")'
+                  cp conda_build_environment.yaml ${{ github.workspace }}/hpx/
                   rattler-build build --recipe ${{ github.workspace }}/hpx/recipe.yaml
 
             - name: Build
@@ -71,4 +66,6 @@ jobs:
               shell: pwsh
               run: |
                   cd ${{ runner.temp }}
+                  python -c 'import urllib.request;urllib.request.urlretrieve("https://raw.githubusercontent.com/conda-forge/conda-forge-pinning-feedstock/refs/heads/main/recipe/conda_build_config.yaml", "conda_build_environment.yaml")'
+                  cp conda_build_environment.yaml ${{ github.workspace }}/hpx/
                   rattler-build build --recipe ${{ github.workspace }}/hpx/recipe.yaml
