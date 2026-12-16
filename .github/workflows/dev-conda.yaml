@@ -57,3 +57,9 @@ jobs:
               run: |
                   cd ${{ runner.temp }}
                   rattler-build build --recipe ${{ github.workspace }}/hpx/recipe.yaml
+
+            - name: Build
+              shell: pwsh
+              run: |
+                  cd ${{ runner.temp }}
+                  rattler-build build --recipe ${{ github.workspace }}/hpx/recipe.yaml
