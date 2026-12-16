@@ -46,20 +46,12 @@ jobs:
                 environment-name: luebuild
                 create-args: >-
                   rattler-build
+                  python
                 init-shell: >-
                   bash
-                  powershell
 
             - name: Build
-              if: runner.os != 'Windows'
-              shell: bash -l {0}
-              run: |
-                  cd ${{ runner.temp }}
-                  rattler-build build --recipe ${{ github.workspace }}/hpx/recipe.yaml
-
-            - name: Build
-              if: runner.os == 'Windows'
-              shell: pwsh
+              shell: bash -el {0}
               run: |
                   cd ${{ runner.temp }}
                   rattler-build build --recipe ${{ github.workspace }}/hpx/recipe.yaml
