@@ -8,7 +8,9 @@ package:
   version: ${{ version }}
 
 source:
-  path: ../../
+  # just current HEAD
+  git: https://github.com/computationalgeography/lue.git
+  depth: 1
 
 build:
   number: 0
