@@ -12,6 +12,16 @@ elif [[ $target_platform == osx* ]]; then
     CXXFLAGS="${CXXFLAGS} -D_LIBCPP_DISABLE_AVAILABILITY"
 fi
 
+
+
+echo "++++++++++++++++++++++++++++++++++++++++"
+pwd
+ls -al
+
+
+
+
+
 cmake -S ${SRC_DIR} -B build $CMAKE_ARGS \
     --preset "$lue_preset" \
     -G Ninja \
