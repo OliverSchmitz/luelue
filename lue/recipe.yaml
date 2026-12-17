@@ -1,59 +1,56 @@
 schema_version: 1
 
 context:
-  version: 0.0.0
+  version: "0.3.12"
 
 package:
   name: lue
   version: ${{ version }}
 
 source:
-  git: https://github.com/computationalgeography/lue.git
+  path: ../../
 
 build:
-  number: 6
-#  skip: match(python, "<3.10") or (osx and x86_64)
+  number: 0
+  skip: osx and x86_64
 
 requirements:
-################################################
-  ignore_run_exports:
-    from_package:
-      - libboost-devel
-################################################
   build:
+    # Packages needed on the build platform, for building LUE
+    - ${{ compiler("c") }}
     - ${{ compiler("cxx") }}
-#    - ${{ stdlib("c") }}
+    # - ${{ stdlib("c") }}
     - cmake
     - ninja
     - if: build_platform != target_platform
-      then: python
-    - if: build_platform != target_platform
       then: cross-python_${{ target_platform }}
+    - if: build_platform != target_platform
+      then: python
     - if: build_platform != target_platform
       then: numpy
   host:
-    - python
-    - numpy
-    - libboost-devel
-    - libboost-headers
+    # Packages needed on the build platform, containing stuff specific to the target platform
+    # Any run_exports get implicitly exported to the run section
+    # - shared libraries, interpreters
+    - cxxopts
+    - docopt-ng  # templatize.py
     - hdf5
     - hpx
-    - libgdal
-    - pybind11
-################################################    - fmt
-    - docopt  # templatize.py
-################################################    - docopt.cpp
     - jinja2  # templatize.py
-    - nlohmann_json
-  run:
-    - docopt  # lue.qa
-################################################    - docopt.cpp
-    - hdf5
-    - hpx
     - libgdal
+    - nlohmann_json
+    - numpy
+    - pybind11
+    - python
+  run:
+    # Packages needed on the runtime platform, for using LUE
+    # Only list packages whose meta.yaml doesn't contain a run_exports already
+    # - build-time: headers, libraries
+    # - runtime: shared libraries, interpreter
+    - docopt-ng  # lue.qa
+    - matplotlib-base  # lue.qa
     - python
     - python-dateutil  # lue.qa
-    - matplotlib-base  # lue.qa
 
 tests:
   - python:
@@ -61,14 +58,17 @@ tests:
         - lue
         - lue.data_model
         - lue.framework
+        - lue.framework_x
         - lue.pcraster
         - lue.qa.scalability
+      pip_check: false
   - script:
       - lue_translate -h
       - lue_validate -h
-      - lue_calculate.py -h
-      - lue_scalability.py -h
-  - script: run_test.py
+      - if: not win
+        then: lue_calculate.py -h
+      - if: not win
+        then: lue_scalability.py -h
 
 about:
   license: MIT

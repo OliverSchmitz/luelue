@@ -58,8 +58,8 @@ jobs:
               run: |
                   cd ${{ runner.temp }}
                   python -c 'import urllib.request;urllib.request.urlretrieve("https://raw.githubusercontent.com/conda-forge/conda-forge-pinning-feedstock/refs/heads/main/recipe/conda_build_config.yaml", "conda_build_config.yaml")'
-                  cp conda_build_config.yaml ${{ github.workspace }}/hpx/
-                  rattler-build build --recipe ${{ github.workspace }}/hpx/recipe.yaml
+                  cp conda_build_config.yaml ${{ github.workspace }}/lue/
+                  rattler-build build --recipe ${{ github.workspace }}/lue/recipe.yaml
 
             - name: Build
               if: runner.os == 'Windows'
@@ -67,5 +67,5 @@ jobs:
               run: |
                   cd ${{ runner.temp }}
                   python -c 'import urllib.request;urllib.request.urlretrieve("https://raw.githubusercontent.com/conda-forge/conda-forge-pinning-feedstock/refs/heads/main/recipe/conda_build_config.yaml", "conda_build_config.yaml")'
-                  cp conda_build_config.yaml ${{ github.workspace }}/hpx/
-                  rattler-build build --recipe ${{ github.workspace }}/hpx/recipe.yaml
+                  cp conda_build_config.yaml ${{ github.workspace }}/lue/
+                  rattler-build build --recipe ${{ github.workspace }}/lue/recipe.yaml
