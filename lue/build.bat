@@ -3,7 +3,7 @@ echo on
 mkdir build
 if errorlevel 1 exit /b 1
 
-cmake -S . -B build %CMAKE_ARGS% ^
+cmake -S %SRC_DIR% -B build %CMAKE_ARGS% ^
     --preset lue_release_windows_node ^
     -G Ninja ^
     -D CMAKE_C_COMPILER=cl ^
