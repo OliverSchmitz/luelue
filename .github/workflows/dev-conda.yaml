@@ -56,7 +56,7 @@ jobs:
             #   run: |
             #       python -c 'import pathlib;import urllib.request;urllib.request.urlretrieve("https://raw.githubusercontent.com/conda-forge/conda-forge-pinning-feedstock/refs/heads/main/recipe/conda_build_config.yaml", pathlib.Path("${{ github.workspace }}", "lue", "conda_build_config.yaml"))'
 
-            - name: cp
+            - name: copy pinning
               shell: python
               run: |
                   import pathlib
